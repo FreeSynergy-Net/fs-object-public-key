@@ -33,7 +33,7 @@ fn word_ok(word: &str) -> bool {
 /// 16 to 128 upper-case hex digits, an even number of them.
 fn fingerprint_ok(text: &str) -> bool {
     (16..=128).contains(&text.len())
-        && text.len() % 2 == 0
+        && text.len().is_multiple_of(2)
         && text
             .bytes()
             .all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))
