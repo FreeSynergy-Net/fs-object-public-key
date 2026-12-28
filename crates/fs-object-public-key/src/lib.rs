@@ -8,6 +8,9 @@
 //! "revoked" is stored here). Identity of a value is the standard word, the fingerprint and the key bytes (the fingerprint is given, never derived here, so it
 //! alone is no identity).
 //!
+//! The fingerprint is the CALLER'S CLAIM: this kind never derives it from the bytes; only the format package of the standard
+//! (`fs-format-openpgp` for `openpgp`) derives or checks it, and the object is made from what that package read.
+//!
 //! The text form is one line of four words: `<standard> <algorithm> <FINGERPRINT> <base64 bytes>`.
 //!
 //! Declaration: a public key is published on purpose, so the marking is open, the sight is the owner's (the person shares it by
