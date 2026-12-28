@@ -34,7 +34,9 @@ fn word_ok(word: &str) -> bool {
 fn fingerprint_ok(text: &str) -> bool {
     (16..=128).contains(&text.len())
         && text.len() % 2 == 0
-        && text.bytes().all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))
 }
 
 impl PublicKey {
