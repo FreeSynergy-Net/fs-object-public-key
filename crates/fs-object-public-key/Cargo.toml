@@ -1,0 +1,17 @@
+[package]
+name = "fs-object-public-key"
+description = "FreeSynergy: the public key as a value kind of the object contract: a standard word, the key bytes as received, the algorithm and the fingerprint, checked for bounds and shape only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+keywords = ["public-key", "signature", "fingerprint"]
+categories = ["cryptography", "parser-implementations"]
+
+[dependencies]
+base64 = "0.22"
+# The object contract: the kind implements `Kind`, the contract makes the object. The only FreeSynergy crate a value kind needs.
+fs-object = { version = "0.9.0", registry = "freesynergy" }
