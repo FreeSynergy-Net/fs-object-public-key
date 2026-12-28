@@ -1,7 +1,8 @@
 //! `PublicKey`: a standard word, an algorithm word, a fingerprint and the key bytes as received.
 //!
-//! Pattern: Value object – valid on construction; two values are equal when the standard word and the fingerprint are equal (the
-//! same key armored twice, or re-sent with another algorithm spelling, is one key).
+//! Pattern: Value object – valid on construction; two values are equal when the standard word, the fingerprint AND the key bytes are
+//! equal: the fingerprint is given by the caller and not derived here, so it alone never makes two keys one (a key with other bytes
+//! under a trusted fingerprint is another key). The same key armored twice, or re-sent with another algorithm spelling, is one key.
 
 use std::hash::{Hash, Hasher};
 
@@ -135,7 +136,9 @@ impl PublicKey {
 
 impl PartialEq for PublicKey {
     fn eq(&self, other: &Self) -> bool {
-        self.standard == other.standard && self.fingerprint == other.fingerprint
+        self.standard == other.standard
+            && self.fingerprint == other.fingerprint
+            && self.bytes == other.bytes
     }
 }
 
@@ -145,5 +148,6 @@ impl Hash for PublicKey {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.standard.hash(state);
         self.fingerprint.hash(state);
+        self.bytes.hash(state);
     }
 }

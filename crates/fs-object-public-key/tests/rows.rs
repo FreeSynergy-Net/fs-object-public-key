@@ -78,13 +78,15 @@ fn more_bytes_than_a_key_has_are_refused_before_and_after_decoding() {
 }
 
 #[test]
-fn identity_is_the_standard_and_the_fingerprint() {
+fn identity_is_the_standard_the_fingerprint_and_the_bytes() {
     let a = PublicKey::new("openpgp", "ed25519", FINGERPRINT, vec![1, 2]).expect("a");
-    let b = PublicKey::new("openpgp", "eddsa", FINGERPRINT, vec![9, 9, 9]).expect("b");
+    let b = PublicKey::new("openpgp", "eddsa", FINGERPRINT, vec![1, 2]).expect("b");
     let other_standard = PublicKey::new("minisign", "ed25519", FINGERPRINT, vec![1, 2]).expect("c");
-    assert_eq!(
-        a, b,
-        "the same key armored or spelled another way is one key"
-    );
+    let other_bytes = PublicKey::new("openpgp", "ed25519", FINGERPRINT, vec![9, 9, 9]).expect("d");
+    assert_eq!(a, b, "the same key spelled another way is one key");
     assert_ne!(a, other_standard);
+    assert_ne!(
+        a, other_bytes,
+        "the same fingerprint over other bytes is another key, never the trusted one"
+    );
 }

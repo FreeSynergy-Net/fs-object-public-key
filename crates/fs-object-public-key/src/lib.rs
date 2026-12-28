@@ -5,7 +5,8 @@
 //! whatever armor the standard uses; the armor is the format's business), the algorithm word and the fingerprint. The kind checks
 //! only bounds, the shape of the two words and of the fingerprint and that the bytes are there. It does NOT parse the key (that is
 //! the format package of the standard) and it does NOT judge it (bindings, expiry, revocation are the verdict of the operator; no
-//! "revoked" is stored here). Identity of a value is the standard word and the fingerprint.
+//! "revoked" is stored here). Identity of a value is the standard word, the fingerprint and the key bytes (the fingerprint is given, never derived here, so it
+//! alone is no identity).
 //!
 //! The text form is one line of four words: `<standard> <algorithm> <FINGERPRINT> <base64 bytes>`.
 //!
