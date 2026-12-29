@@ -1,6 +1,6 @@
 //! Accept and refuse rows of the public key and its one-line text form.
 
-use fs_object::{Object, ObjectId};
+use fs_core_objects::{Object, ObjectId};
 use fs_object_public_key::{PublicKey, PublicKeyKind, PublicKeyProblem};
 
 const FINGERPRINT: &str = "16A4A3EE563AEF51FCF0C55DED7B57C4A1904342";
